@@ -57,7 +57,7 @@ Repo layout: `src/selects/{api,worker,pipeline,queue,storage,cli,db}/`, `tests/`
 - [x] GitHub Actions: ruff + pyright + pytest on a placeholder test → **Done when CI is green on a private GitHub repo**
 
 ### Phase 1 — Pipeline core, local only (~5 h)
-- [ ] `pipeline/probe.py` (ffprobe), `audio.py` (extract 16 kHz mono WAV), `proxy.py`
+- [x] `pipeline/probe.py` (ffprobe), `audio.py` (extract 16 kHz mono WAV), `proxy.py`
 - [ ] `silence.py`: run `silencedetect` and parse it into `[Segment(start, end)]`; unit-tested against captured stderr
 - [ ] `scenes.py`: PySceneDetect → timestamps
 - [ ] `transcribe.py`: `Transcriber` protocol + `FasterWhisperTranscriber` + `FakeTranscriber`

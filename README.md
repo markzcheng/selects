@@ -15,7 +15,7 @@ Prepping a ~1 minute video for editing (transcribing, captioning, finding dead a
 | Phase | What | State |
 |---|---|---|
 | 0 | Project setup, tooling, CI | done (CI green) |
-| 1 | Pipeline core: audio, silence, scenes, transcript, SRT | not started |
+| 1 | Pipeline core: audio, silence, scenes, transcript, SRT | in progress (probe, audio, proxy done) |
 | 2 | Postgres job queue (`SKIP LOCKED`, leases, retries) | not started |
 | 3 | API + object storage + CLI client | not started |
 | 4 | FCPXML markers | not started |
