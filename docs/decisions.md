@@ -177,3 +177,18 @@ Configuration chooses which one runs.
 **Decision (draft).** An `LLM` interface. Calls the Claude API with tool / JSON-schema structured output, validated with Pydantic and retried on schema failure. A cache keyed on content hash + prompt version. Each call logs model, prompt version, tokens, cost and latency to `llm_calls`. Finalize the model choice and prompt design when Phase 6 starts.
 
 **Interview explanation.** *(fill in after Phase 7: tie it to the eval numbers)*
+
+---
+
+## ADR-011: Pre-commit hooks locally, GitHub Actions CI as the enforced gate
+**Status:** accepted · 2026-12-01
+
+**Context.** Code quality and "never commit footage or secrets" must hold without relying on memory.
+
+**Options.** No automation; hooks only; CI only; both.
+
+**Decision.** Both, split by speed. **Pre-commit** (ruff lint + format, large-file limit of 500 KB, private-key detection, file hygiene) runs fast on `git commit`. **CI** (GitHub Actions) runs on every push and PR on a clean machine: `uv sync --locked`, the same pre-commit hooks, `pyright`, `pytest`. Slow checks (types, tests) live only in CI so commits stay quick. CI will gain a Postgres service container (Phase 2) and a deploy job (Phase 5).
+
+**Tradeoffs.** Hooks can be skipped locally (`--no-verify`), which is why CI repeats them. Hook versions are pinned in `.pre-commit-config.yaml` and can drift from the ruff version in `uv.lock`; low impact, updated with `pre-commit autoupdate`.
+
+**Interview explanation.** "Local hooks give fast feedback; CI is the authoritative gate on a clean machine. A locked install in CI proves the project builds from scratch, not just on my laptop."
