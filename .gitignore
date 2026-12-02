@@ -28,6 +28,10 @@ __pycache__/
 dist/
 build/
 
+# Claude Code project memory (local only)
+CLAUDE.md
+.claude/
+
 # OS / editor
 .DS_Store
 .idea/

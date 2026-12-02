@@ -54,7 +54,7 @@ Repo layout: `src/selects/{api,worker,pipeline,queue,storage,cli,db}/`, `tests/`
 - [x] Install uv, gh, OrbStack; `gh auth login` (macOS 14 has no brew bottles, so uv came from the official installer)
 - [ ] **Baseline:** time the manual prep on 2 upcoming videos and write it in `docs/metrics.md` (needed for the "before vs after" success metric)
 - [x] `git init`, `uv init` (Python 3.12), add the docs and CLAUDE.md, `.gitignore`, pre-commit (ruff, large-file check)
-- [ ] GitHub Actions: ruff + pyright + pytest on a placeholder test → **Done when CI is green on a private GitHub repo**
+- [x] GitHub Actions: ruff + pyright + pytest on a placeholder test → **Done when CI is green on a private GitHub repo**
 
 ### Phase 1 — Pipeline core, local only (~5 h)
 - [ ] `pipeline/probe.py` (ffprobe), `audio.py` (extract 16 kHz mono WAV), `proxy.py`
