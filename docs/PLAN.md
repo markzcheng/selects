@@ -58,7 +58,7 @@ Repo layout: `src/selects/{api,worker,pipeline,queue,storage,cli,db}/`, `tests/`
 
 ### Phase 1 — Pipeline core, local only (~5 h)
 - [x] `pipeline/probe.py` (ffprobe), `audio.py` (extract 16 kHz mono WAV), `proxy.py`
-- [ ] `silence.py`: run `silencedetect` and parse it into `[Segment(start, end)]`; unit-tested against captured stderr
+- [x] `silence.py`: run `silencedetect` and parse it into `[Segment(start, end)]`; unit-tested against captured stderr
 - [ ] `scenes.py`: PySceneDetect → timestamps
 - [ ] `transcribe.py`: `Transcriber` protocol + `FasterWhisperTranscriber` + `FakeTranscriber`
 - [ ] `srt.py`: segments → SRT, with line-length rules suited to vertical video
